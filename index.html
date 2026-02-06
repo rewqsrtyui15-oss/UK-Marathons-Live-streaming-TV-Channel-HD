@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Marathons 🔴 Live streaming TV Channel HD</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* General Styles */
+        body {
+            background-color: #121212; /* Dark TV Theme */
+            color: #ffffff;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        /* Top Ad Section */
+        .ad-container {
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Header Section */
+        .header-info {
+            text-align: left;
+            padding: 10px;
+            border-bottom: 1px solid #333;
+            margin-bottom: 15px;
+        }
+        .header-info h1 {
+            font-size: 22px;
+            color: #e50914; /* Netflix Red */
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+        .header-meta {
+            font-size: 14px;
+            color: #b3b3b3;
+            line-height: 1.6;
+        }
+        .date-highlight {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        /* Video Player Styles */
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            background-color: #000;
+            margin-bottom: 20px;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .video-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.9;
+        }
+
+        /* Player Overlays */
+        .live-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #cc0000;
+            color: #fff;
+            padding: 4px 10px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 2px;
+            animation: pulse 2s infinite;
+            z-index: 10;
+        }
+
+        .quality-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.7);
+            border: 1px solid #fff;
+            color: #fff;
+            padding: 2px 6px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 2px;
+            z-index: 10;
+        }
+
+        .center-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-size: 60px;
+            opacity: 0.9;
+            text-shadow: 0 0 20px rgba(0,0,0,0.8);
+            z-index: 20;
+            transition: transform 0.2s;
+        }
+        .video-wrapper:hover .center-play {
+            transform: translate(-50%, -50%) scale(1.1);
+            color: #ff0000;
+        }
+
+        /* Player Controls Bar */
+        .controls-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            box-sizing: border-box;
+            z-index: 20;
+        }
+        .ctrl-icon {
+            margin-right: 15px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .progress-track {
+            flex-grow: 1;
+            height: 4px;
+            background: #555;
+            margin: 0 15px;
+            position: relative;
+        }
+        .progress-fill {
+            width: 70%;
+            height: 100%;
+            background: #cc0000;
+        }
+        .live-dot {
+            color: #cc0000;
+            font-size: 10px;
+            margin-right: 5px;
+        }
+
+        /* Loader Overlay */
+        .loader-overlay {
+            display: none; /* Hidden by default */
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 50;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #cc0000;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 10px;
+        }
+
+        /* Action Buttons */
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .btn-live {
+            background: linear-gradient(45deg, #ff0000, #b30000);
+            color: white;
+            padding: 14px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 5px;
+            border: 2px solid #ff3333;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+            animation: zoomEffect 1.5s infinite alternate;
+            text-transform: uppercase;
+        }
+        
+        /* Device Logos & Text */
+        .device-section {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #cc0000;
+        }
+        .device-icons {
+            font-size: 30px;
+            margin-top: 15px;
+            color: #ccc;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .device-icons i:hover {
+            color: #fff;
+        }
+
+        /* Secondary Button */
+        .btn-account {
+            display: inline-block;
+            background: #007bff;
+            color: #fff;
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            margin: 20px 0;
+            border-bottom: 4px solid #0056b3;
+            transition: all 0.3s;
+        }
+        .btn-account:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+        }
+
+        /* Telegram Box */
+        .telegram-box {
+            background: #252525;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border: 1px solid #333;
+        }
+        .tg-link {
+            display: inline-flex;
+            align-items: center;
+            background: #0088cc;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            margin-top: 10px;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        @keyframes zoomEffect {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .button-group { flex-direction: column; }
+            .header-info h1 { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP AD CODE -->
+    <div class="ad-container">
+        <ins style="width: 728px;height:90px" data-width="728" data-height="90" class="y79ef11e6ed" data-domain="//data527.click" data-affquery="/fdcbf425786dd32dbf0a/79ef11e6ed/?placementName=default"><script src="//data527.click/js/responsive.js" async></script></ins>
+    </div>
+
+    <div class="container">
+        
+        <!-- HEADER -->
+        <div class="header-info">
+            <h1>UK Marathons 🔴 Live streaming TV Channel HD Feb 6 Charles Darwin Day Marathon</h1>
+            <div class="header-meta">
+                <p>📍 ShrewsburyShropshire | Venue: us,uk,jp,pk, Beesands Devon the whole world</p>
+                <p>📅 <span class="date-highlight">Today 6 Feb 2026</span></p>
+            </div>
+        </div>
+
+        <!-- VIDEO PLAYER (Clickable) -->
+        <div class="video-wrapper" onclick="startStream()">
+            <div class="video-content">
+                <!-- Background Image -->
+                <img src="https://qph.cf2.quoracdn.net/main-qimg-eff22d55ae84e2ccb739a26d86d2e7da" alt="Live Match" class="thumbnail">
+                
+                <!-- Overlays -->
+                <div class="live-tag"><i class="fas fa-circle" style="font-size: 8px; vertical-align: middle;"></i> LIVE</div>
+                <div class="quality-tag">HD 4K ⚙</div>
+                
+                <!-- Center Play Button (YouTube Style) -->
+                <div class="center-play">
+                    <i class="fa-brands fa-youtube"></i>
+                </div>
+
+                <!-- Loading Spinner (Hidden initially) -->
+                <div class="loader-overlay" id="loader">
+                    <div class="spinner"></div>
+                    <div>Loading Stream...</div>
+                </div>
+
+                <!-- Bottom Controls -->
+                <div class="controls-bar">
+                    <i class="fas fa-play ctrl-icon"></i>
+                    <i class="fas fa-volume-up ctrl-icon"></i>
+                    <span style="font-size: 12px; font-family: monospace;">00:00:00</span>
+                    <div class="progress-track">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <span class="live-dot">●</span> <span style="font-weight: bold; font-size: 12px; margin-right: 10px;">LIVE</span>
+                    <i class="fas fa-expand ctrl-icon"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRIMARY BUTTONS (Red, Zooming) -->
+        <div class="button-group">
+            <a href="https://kirujh.com/af?o=2d5ccb358c724e71357f30b9f786f3a6:109c8be5ccf6b895f6285893e52d13ea&v=marathon" class="btn-live">GO LIVE <i class="fas fa-play-circle"></i></a>
+            <a href="https://kirujh.com/af?o=2d5ccb358c724e71357f30b9f786f3a6:109c8be5ccf6b895f6285893e52d13ea&v=marathon" class="btn-live">WATCH LIVE NOW <i class="fas fa-tv"></i></a>
+        </div>
+
+        <!-- DESCRIPTION & DEVICE ICONS -->
+        <div class="device-section">
+            <p>Live Stream on Today Stream Online, TV Coverage, Replays, Highlights from Anywhere at Anytime.</p>
+            <p style="color: #fff; font-weight: bold;">Optimized for PC, Mac, iPad, iPhone, Android, PS4, Xbox One, and Smart TVs.</p>
+            
+            <!-- Device Logos -->
+            <div class="device-icons">
+                <i class="fab fa-windows" title="PC"></i>
+                <i class="fab fa-apple" title="Mac/iPhone/iPad"></i>
+                <i class="fab fa-android" title="Android"></i>
+                <i class="fab fa-playstation" title="PS4/PS5"></i>
+                <i class="fab fa-xbox" title="Xbox"></i>
+                <i class="fas fa-tv" title="Smart TV"></i>
+            </div>
+        </div>
+
+        <!-- SECONDARY BUTTON (Create Account) -->
+        <a href="https://ryzvxm.com/af?o=f8e9c660ff508bd503ad6de50574e836:29b736a20ad7b61e3abbd52b0ef28a65&v=live_events&kw=287" class="btn-account">CREATE A FREE ACCOUNT <i class="fas fa-user-plus"></i></a>
+
+        <!-- TELEGRAM SECTION -->
+        <div class="telegram-box">
+            <p>👉👉👇👇 Join our Telegram channel to watch All Sports Live Streaming and get links.</p>
+            <a href="https://t.me/+14O_azoxb-U4MDVl" class="tg-link" target="_blank">
+                <i class="fab fa-telegram-plane" style="font-size: 24px; margin-right: 10px;"></i> Join Telegram
+            </a>
+        </div>
+
+        <!-- BOTTOM ADS (Stacked 3-4 times) -->
+        <div class="ad-container">
+            <ins style="width: 728px;height:90px" data-width="728" data-height="90" class="y79ef11e6ed" data-domain="//data527.click" data-affquery="/fdcbf425786dd32dbf0a/79ef11e6ed/?placementName=default"><script src="//data527.click/js/responsive.js" async></script></ins>
+        </div>
+        <div class="ad-container">
+            <ins style="width: 728px;height:90px" data-width="728" data-height="90" class="y79ef11e6ed" data-domain="//data527.click" data-affquery="/fdcbf425786dd32dbf0a/79ef11e6ed/?placementName=default"><script src="//data527.click/js/responsive.js" async></script></ins>
+        </div>
+        <div class="ad-container">
+            <ins style="width: 728px;height:90px" data-width="728" data-height="90" class="y79ef11e6ed" data-domain="//data527.click" data-affquery="/fdcbf425786dd32dbf0a/79ef11e6ed/?placementName=default"><script src="//data527.click/js/responsive.js" async></script></ins>
+        </div>
+
+    </div>
+
+    <!-- JS Logic for 1 Second Timer -->
+    <script>
+        function startStream() {
+            // Show Loader
+            document.getElementById('loader').style.display = 'flex';
+            
+            // Wait 1 Second (1000ms) then redirect
+            setTimeout(function() {
+                window.location.href = "https://kirujh.com/af?o=2d5ccb358c724e71357f30b9f786f3a6:109c8be5ccf6b895f6285893e52d13ea&v=marathon";
+            }, 1000);
+        }
+    </script>
+
+    <!-- Histats.com  START  (aync)-->
+    <script type="text/javascript">var _Hasync= _Hasync|| [];
+    _Hasync.push(['Histats.start', '1,4879532,4,0,0,0,00010000']);
+    _Hasync.push(['Histats.fasi', '1']);
+    _Hasync.push(['Histats.track_hits', '']);
+    (function() {
+    var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+    hs.src = ('//s10.histats.com/js15_as.js');
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+    })();</script>
+    <noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?4879532&101" alt="hit counter script" border="0"></a></noscript>
+    <!-- Histats.com  END  -->
+
+</body>
+</html>
